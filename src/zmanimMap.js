@@ -21,6 +21,7 @@ let currentLat, currentLng, recentMarkerLat, recentMarkerLng;
 let currentLocSunCalcZmanim, rcntMrkrSunCalcZmanim;
 
 let placingMarkers = true; // toggled by the map's "Placing Markers" button
+const droppedMarkers = []; // markers the user placed, so "Clear Markers" can remove them
 
 let zmanimToDisplayIndicies = [];
 const blankZman = getZmanimPackage({ sunrise: 0, sunset: 0, lat: 0, lng: 0, dateObject: new Date() });
@@ -398,6 +399,7 @@ function loadMap() {
          position: event.latLng,
          gmpClickable: true
       });
+      droppedMarkers.push(theMarker);
       markerPlacedOnMapListener(theMarker, event.latLng);
    });
 
@@ -423,8 +425,25 @@ function addMarkerControls() {
    });
    updateToggle();
 
-   controlsDiv.append(toggleButton);
+   const clearButton = document.createElement('button');
+   clearButton.type = 'button';
+   clearButton.textContent = 'Clear Markers';
+   clearButton.title = 'Remove all markers you placed (your current location marker stays)';
+   clearButton.addEventListener('click', clearDroppedMarkers);
+
+   controlsDiv.append(toggleButton, clearButton);
    map.controls[google.maps.ControlPosition.TOP_CENTER].push(controlsDiv);
+}
+
+function clearDroppedMarkers() {
+   droppedMarkers.forEach((marker) => { marker.map = null; });
+   droppedMarkers.length = 0;
+   theInfoWindow.close();
+
+   // reset "Most Recent Marker" so the sidebar and date changes don't refer to a removed marker
+   recentMarkerLat = recentMarkerLng = recentMarkerGmtOffset = rcntMrkrSunCalcZmanim = undefined;
+   $('#markerInfoWrapper').hide();
+   $('#markerInfoFiller').show();
 }
 
 function addMarkerCurrentLocation() {
