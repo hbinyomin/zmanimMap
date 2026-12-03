@@ -412,7 +412,7 @@ function addMarkerControls() {
    const toggleButton = document.createElement('button');
    toggleButton.type = 'button';
    const updateToggle = () => {
-      toggleButton.textContent = `Placing Markers: ${placingMarkers ? 'On' : 'Off'}`;
+      toggleButton.textContent = `Click to toggle placing markers mode: ${placingMarkers ? 'On' : 'Off'}`;
       toggleButton.title = placingMarkers ? 'Turn off to click the map without adding markers' : 'Turn on to add a marker wherever you click the map';
       toggleButton.setAttribute('aria-pressed', placingMarkers);
       toggleButton.classList.toggle('off', !placingMarkers);
