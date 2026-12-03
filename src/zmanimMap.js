@@ -1,7 +1,6 @@
 /*global google*/
 // import $ from 'jquery';
 // import './css/style.css';
-// import './css/sidebarAccordian.css';
 import getSunCalcTimes from './suncalc.js';
 import updateDirectionToYerushalayim from './yerushalayim.js';
 import { openWeatherKey, geoNamesKey, locationSelector, dateInput, currentLocZmanimDisp, modalDiv, currentLocInfoWrapper, currentLocInfoDisp } from './constants.js';

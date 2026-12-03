@@ -1,371 +1,456 @@
-  html,
-   body,
-   #mapContainer,
-   #mapDiv {
-      height: 100%;
-      font-family: 'Istok Web', sans-serif;
-   }
+/* ===================== Design tokens ===================== */
+:root {
+   --bg: #0d1117;
+   --surface: #161b22;
+   --surface-2: #1d242e;
+   --surface-3: #252e3a;
+   --border: #2a3340;
+   --text: #e6e9ef;
+   --muted: #9aa5b4;
+   --accent: #e6e9ef;          /* neutral: light buttons on the dark background */
+   --accent-strong: #ffffff;
+   --accent-ink: #0d1117;
+   --link: #8ab4f8;
+   --radius: 12px;
+   --radius-sm: 8px;
+   --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+   --font: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+   color-scheme: dark;
+}
 
-   body {
-      padding-right: .8em;
-      padding-left: .8em;
-      padding-top: 0;
-      margin: 0;
-      background-color: rgba(0, 0, 0);
-   }
+/* ===================== Page layout ===================== */
+html,
+body {
+   height: 100%;
+}
 
-   #mapContainer {
-      width: 69.5%;
-      margin: 0;
-      box-sizing: border-box;
-      float: right;
-   }
+body {
+   margin: 0;
+   padding: 0 14px 14px;
+   box-sizing: border-box;
+   display: grid;
+   grid-template-columns: minmax(300px, 27%) 1fr;
+   grid-template-rows: auto minmax(0, 1fr);
+   grid-template-areas:
+      "header header"
+      "sidebar map";
+   column-gap: 14px;
+   overflow: hidden;
+   background-color: var(--bg);
+   color: var(--text);
+   font-family: var(--font);
+   font-size: 14px;
+   line-height: 1.45;
+}
 
-   #sidebar {
-      width: 29%;
-      box-sizing: border-box;
-      display: inline-block;
-      padding: 0px;
-      margin-right: .2em;
-      margin-left: 0;
-      margin-top: 0;
-      margin-bottom: 0;
-      color: white;
-   }
+#mapContainer {
+   grid-area: map;
+   min-height: 0;
+   border: 1px solid var(--border);
+   border-radius: var(--radius);
+   overflow: hidden;
+   color: #1d232b;
+   color-scheme: light; /* Google colours the info window close X with light-dark(); keep it dark on the white bubble */
+}
 
-   #searchDiv {
-      color: white;
-      margin-bottom: .7em;
-      margin-top: .9em;
-      font-size: .9em;
-      text-align: center;
-   }
+#mapDiv {
+   height: 100%;
+}
 
-   #searchDiv span {
-      padding-left: 1.6em;
-   }
+#sidebar {
+   grid-area: sidebar;
+   min-height: 0;
+   overflow-y: auto;
+   padding-right: 2px;
+   scrollbar-width: thin;
+   scrollbar-color: var(--surface-3) transparent;
+}
 
-   select {
-      font-family: 'Istok Web', sans-serif;
-      font-size: .85em;
-   }
+/* ===================== Top bar ===================== */
+header {
+   grid-area: header;
+   padding: 12px 2px;
+}
 
-   input[type="radio"] {
-      background-color: initial;
-      cursor: pointer;
-      appearance: auto;
-      box-sizing: border-box;
-      margin: 3px 0px 0px 5px;
-   }
+input[type="date"],
+select {
+   font-family: var(--font);
+   font-size: 13px;
+   color: var(--text);
+   background-color: var(--surface-2);
+   border: 1px solid var(--border);
+   border-radius: var(--radius-sm);
+   padding: 6px 10px;
+   outline: none;
+}
 
-   #markerInfoDiv,
-   #currentLocationInfo {
-      text-align: left;
-      border: 3px solid rgb(83, 83, 83);
-      width: 100%;
-      height: fit-content;
-      min-height: 4em;
-      overflow-wrap: break-word;
-      border-radius: 4px;
-      padding: 6px;
-      padding-right: 0;
-      margin-bottom: 5px;
-      box-sizing: border-box;
-   }
+input[type="date"]:focus-visible,
+select:focus-visible,
+header button:focus-visible,
+#zmanSelectForm button:focus-visible,
+#disclaimer button:focus-visible,
+#instructions button:focus-visible,
+.mapMarkerControls button:focus-visible {
+   outline: 2px solid var(--accent);
+   outline-offset: 2px;
+}
 
-   #markerInfoDiv .infoWindowOnly, #currentLocationInfo .infoWindowOnly {
-      display: none;
-   }
+/* ===================== Buttons ===================== */
+/* Scoped to the app's own areas so Google's map buttons (e.g. the info window close X) keep their styling */
+header button,
+#zmanSelectForm button,
+#disclaimer button,
+#instructions button,
+.mapMarkerControls button {
+   font-family: var(--font);
+   font-size: 13px;
+   font-weight: 600;
+   color: var(--text);
+   background-color: var(--surface-2);
+   border: 1px solid var(--border);
+   border-radius: var(--radius-sm);
+   padding: 7px 14px;
+   cursor: pointer;
+   transition: background-color .15s, border-color .15s, color .15s;
+}
 
-   canvas {
-      margin-top: .1em;
-   }
+header button:hover,
+#zmanSelectForm button:hover,
+#disclaimer button:hover,
+#instructions button:hover,
+.mapMarkerControls button:hover {
+   background-color: var(--surface-3);
+   border-color: #3a4554;
+}
 
-   .title {
-      text-decoration: underline;
-      font-weight: bold;
-      display: block;
-      margin-bottom: .3em;
-   }
+header button:active,
+#zmanSelectForm button:active,
+#disclaimer button:active,
+#instructions button:active,
+.mapMarkerControls button:active {
+   transform: translateY(1px);
+}
 
-   .subtitle {
-      text-decoration: underline;
-      display: inline-block;
-      margin-bottom: .2em;
-   }
+#zmanSelectForm #apply,
+#disclaimer #acceptDisclaimer,
+#instructions #instructionsOk {
+   color: var(--accent-ink);
+   background-color: var(--accent);
+   border-color: var(--accent);
+}
 
-   #infoWindowWrapper div {
-      margin-top: .38em;
-   }
+#zmanSelectForm #apply:hover,
+#disclaimer #acceptDisclaimer:hover,
+#instructions #instructionsOk:hover {
+   background-color: var(--accent-strong);
+   border-color: var(--accent-strong);
+}
 
-   .noSpace {
-      margin-top: 0 !important;
-   }
+.buttons {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 8px;
+}
 
-   header {
-      margin-top: .7em;
-      margin-bottom: .7em;
-      box-sizing: border-box;
-   }
+/* ===================== Sidebar cards ===================== */
+#currentLocationInfo,
+#markerInfoDiv {
+   background-color: var(--surface);
+   border: 1px solid var(--border);
+   border-radius: var(--radius);
+   margin-bottom: 12px;
+   overflow: hidden;
+   overflow-wrap: break-word;
+}
 
-   header h1 {
-      text-align: center;
-      font-style: italic;
-      border: 3px solid rgb(83, 83, 83);
-      width: 40%;
-      margin: auto;
-      color: black;
-      background-color: rgb(177, 177, 177);
-   }
+.title.sidebar {
+   display: block;
+   padding: 12px 14px 8px;
+   color: var(--muted);
+   font-size: 12px;
+   font-weight: 700;
+   text-transform: uppercase;
+   letter-spacing: 0.08em;
+}
 
-   #zmanSelectForm {
-      display: none;
-      color: white;
-      background-color: rgb(0, 0, 0.9);
-      opacity: .87;
-      padding-top: 1.7em;
-      padding-right: 1.7em;
-      padding-left: 1.7em;
-      padding-bottom: 1em;
-      border: 5px solid rgb(83, 83, 83);
-      border-radius: 8px;
-      box-sizing: border-box;
-      width: 54%;
-      left: 23%;
-      top: 4%;
-      height: fit-content;
-      position: absolute;
-      z-index: 2;
-   }
+#markerInfoDiv .infoWindowOnly,
+#currentLocationInfo .infoWindowOnly {
+   display: none;
+}
 
-   #zmanSelectDisplay {
-      width: fit-content;
-      font-size: 1.15em;
-      padding-bottom: 1.05em;
-      padding-top: 1.05em;
-      padding-right: 1em;
-      padding-left: 1em;
-      column-count: 2;
-      margin: auto;
-   }
+.collapsableTitle {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px;
+   cursor: pointer;
+   user-select: none;
+}
 
-   #disclaimer {
-      display: none;
-      color: white;
-      background-color: rgba(0, 0, 0, .9);
-      opacity: .87;
-      padding: 2.2em;
-      padding-top: .25em;
-      border: 5px solid rgb(60, 60, 60);
-      border-radius: 8px;
-      box-sizing: border-box;
-      width: 46em;
-      height: fit-content;
-      position: absolute;
-      top: 4%;
-      left: 50%;
-      margin-left: -23em;
-      z-index: 2;
-   }
+.collapsableTitle.sidebar {
+   padding: 9px 14px;
+   border-top: 1px solid var(--border);
+   font-weight: 600;
+   transition: background-color .15s;
+}
 
-   #instructions {
-      display: none;
-      color: white;
-      background-color: white;
-      padding-left: 0;
-      padding-right: 0;
-      border: 5px solid rgb(0, 0, 0, .75);
-      border-radius: 8px;
-      box-sizing: border-box;
-      width: 63%;
-      height: auto;
-      position: absolute;
-      top: 1.5%;
-      left: 0;
-      right: 0;
-      margin: auto;
-      z-index: 2;
-   }
+.collapsableTitle.sidebar:hover {
+   background-color: var(--surface-2);
+}
 
-   #instructions h2 {
-      text-align: center;
-      background-color: rgb(0, 0, 0, .9);
-      margin: 0;
-      padding-top: .5em;
-      padding-bottom: .1em;
-   }
-   #instructions h4{
-      margin-top: 1em;
-      margin-bottom: 1em;
-   }
+.arrowBuffer {
+   flex: 1;
+}
 
-   #instructions .buttons {
-      text-align: center;
-      background-color: rgb(0, 0, 0, .9);
-      margin: 0;
-      padding-top: .5em;
-      padding-bottom: .5em;
-   }
+.arrow {
+   width: 14px;
+   height: 14px;
+   opacity: .6;
+   flex-shrink: 0;
+   content: url("../whiteSideArrow24.png");
+}
 
-   button {
-      display: inline-block;
-      padding: 0.1em .5em;
-      border: .17em solid rgb(83, 83, 83, .9);
-      box-sizing: border-box;
-      text-decoration: none;
-      font-family: 'Segoe UI', 'Roboto', sans-serif;
-      font-weight: 400;
-      color: black;
-      background-color: #CCCCCC;
-      text-align: center;
-   }
+div.opened .arrow {
+   content: url("../whiteDownArrow24.png");
+}
 
-   button:hover {
-      border-color: #7a7a7a;
-      background-color: #d8d8d8;
-   }
+.collapsableContent.sidebar {
+   display: none;
+   padding: 2px 14px 12px;
+   color: var(--text);
+}
 
-   button:active {
-      background-color: #999999;
-   }
+.collapsableContent.sidebar.loading {
+   color: var(--muted);
+   font-style: italic;
+}
 
-   .collapsableTitle.instructions {
-      cursor: pointer;
-      transition: .5s;
-      background-color: rgb(0, 0, 0, .9);
-      padding-left: 2em;
-      padding-right: 2em;
-   }
+#zmanimFiller,
+#locUnavailMessage {
+   color: var(--muted);
+}
 
-   .collapsableTitle.instructions:hover, .collapsableTitle.instructions.opened {
-      background-color: rgba(0, 0, 0, 0.75);
-   }
+#locUnavailMessage {
+   cursor: default;
+   padding: 4px 14px 14px;
+}
 
-   div.opened.instructions h4 {
-      text-decoration: underline;
-   }
+#markerInfoWrapper {
+   display: none;
+}
 
-   .collapsableTitle.instructions.opened:hover {
-      background-color: rgb(0, 0, 0, .85);
-   }
+#markerInfoFiller {
+   padding: 4px 14px 14px;
+   color: var(--muted);
+}
 
-   div.opened .arrow {
-      left: 30%;
-      content: url("../whiteDownArrow24.png");
-      vertical-align: middle;
-   }
+#markerInfoFiller::before {
+   content: "Click anywhere on the map to drop a marker.";
+}
 
-   div .arrow {
-      content: url("../whiteSideArrow24.png");
-      vertical-align: middle;
-   }
+canvas {
+   display: block;
+   margin: 6px 0 10px;
+}
 
-   .arrowBuffer.instructions {
-      width: 95%;
-      display: inline-block;
-   }
+.subtitle {
+   display: inline-block;
+   margin-bottom: 4px;
+   color: var(--muted);
+   font-weight: 600;
+}
 
-   .collapsableContent.instructions {
-      display: none;
-      padding-top: 0em;
-      padding-bottom: 0em;
-      padding-left: 2em;
-      padding-right: 2em;
-      color: black;
-      background-color: white;
-      overflow: hidden;
-      transition: .5s;
-      border: 4px solid rgba(0, 0, 0, 0.8);
-      border-top-width: 0;
-   }
+.noSpace {
+   margin-top: 0 !important;
+}
 
-   #instructions p :first-child:not(:last-child) {
-      margin-top: 0;
-      margin-bottom: .8em;
-   }
+/* ===================== Map overlay controls ===================== */
+.mapMarkerControls {
+   display: flex;
+   gap: 8px;
+   margin-top: 12px;
+}
 
-   #instructions p :last-child {
-      margin-top: .8em;
-      margin-bottom: 0;
-   }
+.mapMarkerControls button {
+   background-color: rgba(22, 27, 34, 0.92);
+   border-color: rgba(255, 255, 255, 0.12);
+   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+   backdrop-filter: blur(6px);
+}
 
-   #instructions .subtitle {
-      margin-bottom: 1em;
-      margin-top: 1em;
-   }
+.mapMarkerControls button:first-child {
+   color: var(--accent-ink);
+   background-color: var(--accent);
+   border-color: var(--accent);
+}
 
-   #instructions a:visited {
-      color: purle;
-   }
+.mapMarkerControls button.off {
+   color: var(--text);
+   background-color: rgba(22, 27, 34, 0.92);
+   border-color: rgba(255, 255, 255, 0.12);
+}
 
-   #instructions a:link {
-      color: blue;
-   }
+/* ===================== Info window (Google's white bubble) ===================== */
+#infoWindowWrapper {
+   display: none;
+   box-sizing: border-box;
+   max-width: 21em;
+   max-height: 20em;
+   padding-right: 12px;
+   font-family: var(--font);
+   font-size: 13px;
+   color: #1d232b;
+}
 
-   #instructions a:hover {
-      color: red;
-   }
+#infoWindowWrapper div {
+   margin-top: .45em;
+}
 
-   .arrowBuffer.sidebar {
-      width: 91%;
-      display: inline-block;
-   }
+#infoWindowWrapper .subtitle {
+   color: #5b6573;
+}
 
-   #modalDiv {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgb(83, 83, 83, .78);
-      opacity: .7;
-      display: none;
-      z-index: 1;
-   }
+#markerYerushDirection {
+   display: none;
+}
 
-   #disclaimer h2 {
-      text-align: center;
-   }
+/* ===================== Modals ===================== */
+#modalDiv {
+   display: none;
+   position: fixed;
+   inset: 0;
+   z-index: 1;
+   background-color: rgba(5, 8, 12, 0.65);
+   backdrop-filter: blur(3px);
+}
 
-   #zmanSelectForm h2 {
-      margin-bottom: 0;
-      margin-top: .15em;
-      text-align: center;
-   }
+#zmanSelectForm,
+#disclaimer,
+#instructions {
+   display: none;
+   position: fixed;
+   top: 5vh;
+   left: 50%;
+   transform: translateX(-50%);
+   z-index: 2;
+   box-sizing: border-box;
+   max-height: 90vh;
+   overflow-y: auto;
+   color: var(--text);
+   background-color: var(--surface);
+   border: 1px solid var(--border);
+   border-radius: 16px;
+   box-shadow: var(--shadow);
+   scrollbar-width: thin;
+   scrollbar-color: var(--surface-3) transparent;
+}
 
-   .buttons {
-      text-align: center;
-   }
+#zmanSelectForm {
+   width: min(640px, 92vw);
+   padding: 24px 28px 20px;
+}
 
-   #zmanSelectButtonsDiv button {
-      margin-right: 1em;
-      margin-bottom: .75em;
-   }
+#zmanSelectForm h2,
+#disclaimer h2 {
+   margin: 0 0 6px;
+   font-size: 20px;
+   text-align: center;
+}
 
-   #infoWindowWrapper {
-      display: none;
-      max-width: 19em;
-      max-height: 18em;
-   }
+#zmanSelectDisplay {
+   column-count: 2;
+   column-gap: 28px;
+   margin: 16px auto 20px;
+   font-size: 14px;
+   line-height: 2;
+}
 
-   #markerYerushDirection {
-      display: none;
-   }
+#zmanSelectDisplay input[type="checkbox"] {
+   accent-color: var(--accent);
+   width: 15px;
+   height: 15px;
+   vertical-align: -2px;
+   margin-right: 6px;
+   cursor: pointer;
+}
 
-   .mapMarkerControls {
-      display: flex;
-      gap: 6px;
-      margin-top: 10px;
-   }
+#zmanSelectDisplay label {
+   cursor: pointer;
+}
 
-   .mapMarkerControls button {
-      font-size: 14px;
-      padding: 4px 10px;
-      cursor: pointer;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-   }
+#disclaimer {
+   width: min(680px, 92vw);
+   padding: 24px 32px;
+}
 
-   .mapMarkerControls button.off {
-      background-color: #8f8f8f;
-      color: white;
-   }
+#disclaimer p {
+   color: #c9d0da;
+}
+
+#disclaimer .buttons {
+   margin-top: 18px;
+}
+
+#instructions {
+   width: min(820px, 92vw);
+   padding: 0;
+}
+
+#instructions h2 {
+   position: sticky;
+   top: 0;
+   z-index: 1;
+   margin: 0;
+   padding: 20px 28px 16px;
+   font-size: 20px;
+   background-color: var(--surface);
+   border-bottom: 1px solid var(--border);
+}
+
+.collapsableTitle.instructions {
+   padding: 0 28px;
+   border-bottom: 1px solid var(--border);
+   transition: background-color .15s;
+}
+
+.collapsableTitle.instructions:hover,
+.collapsableTitle.instructions.opened {
+   background-color: var(--surface-2);
+}
+
+#instructions h4 {
+   margin: 14px 0;
+   font-size: 15px;
+   font-weight: 600;
+}
+
+div.opened.instructions h4 {
+   color: var(--accent);
+}
+
+.collapsableContent.instructions {
+   display: none;
+   padding: 4px 28px 8px;
+   color: #c9d0da;
+   background-color: var(--surface-2);
+   border-bottom: 1px solid var(--border);
+   overflow: hidden;
+}
+
+#instructions a:link,
+#instructions a:visited {
+   color: var(--link);
+}
+
+#instructions a:hover {
+   text-decoration: none;
+}
+
+#instructions .buttons {
+   position: sticky;
+   bottom: 0;
+   padding: 14px;
+   background-color: var(--surface);
+   border-top: 1px solid var(--border);
+}
