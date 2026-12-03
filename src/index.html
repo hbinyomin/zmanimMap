@@ -419,7 +419,12 @@
             </div>
         </div>
 
-        <div id=markerInfoDiv><span class="title sidebar">Most Recent Marker:</span>
+        <div id=markerInfoDiv>
+            <div class="title sidebar collapsableTitle opened" title="Show or hide the most recent marker">
+                <span class="arrowBuffer">Most Recent Marker:</span><img class="arrow" alt="">
+            </div>
+            <!-- single container so the heading collapses the card whichever of the two parts below is showing -->
+            <div id=markerInfoBody>
             <div id=markerInfoWrapper>
                 <div>
                     <div class="collapsableTitle sidebar">
@@ -479,6 +484,7 @@
                 </div>
             </div>
             <div id=markerInfoFiller></div>
+            </div>
         </div>
     </div>
 
