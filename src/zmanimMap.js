@@ -383,18 +383,18 @@ function loadMap() {
       }
    });
 
-   const drawingManager = new google.maps.drawing.DrawingManager({
-      drawingMode: google.maps.drawing.OverlayType.MARKER,
-      drawingControl: true,
-      drawingControlOptions: {
-         position: google.maps.ControlPosition.TOP_CENTER,
-         drawingModes: [google.maps.drawing.OverlayType.MARKER],
+   // The Drawing library (DrawingManager) was removed by Google in May 2026 - place markers with a plain map click instead
+   map.addListener('click', (event) => {
+      if (event.placeId) {
+         event.stop(); // place our marker instead of opening Google's default place popup
       }
+      const theMarker = new google.maps.marker.AdvancedMarkerElement({
+         map: map,
+         position: event.latLng,
+         gmpClickable: true
+      });
+      markerPlacedOnMapListener(theMarker, event.latLng);
    });
-
-   drawingManager.setMap(map);
-
-   google.maps.event.addListener(drawingManager, "markercomplete", markerPlacedOnMapListener);
 }
 
 function addMarkerCurrentLocation() {
@@ -407,10 +407,10 @@ function addMarkerCurrentLocation() {
    }
 }
 
-async function markerPlacedOnMapListener(theMarker) {
+async function markerPlacedOnMapListener(theMarker, latLng) {
 
-   recentMarkerLat = theMarker.getPosition().lat();
-   recentMarkerLng = theMarker.getPosition().lng();
+   recentMarkerLat = latLng.lat();
+   recentMarkerLng = latLng.lng();
 
    $('#markerInfoFiller').hide(); // needed for css reasons- see comment in css
    $('#markerInfoWrapper').show();
@@ -439,7 +439,7 @@ async function markerPlacedOnMapListener(theMarker) {
    if (document.getElementById('fluid').checked) {  //user can choose if marker placed will fluctuate when dateSelect is changed
       fluidDate = true;
    }
-   setTimeout(() => theMarker.addListener('click', () => {
+   setTimeout(() => theMarker.addEventListener('gmp-click', () => {
       buildAndDisplayInfoWindow(theMarker, latClosure, lngClosure, altitude, weather,
          fluidDate ? rcntMrkrSunCalcZmanim : zmanimClosure); //use closure or global depending if user sets marker to be fluid date or statinary date
    }), 1050) // don't wait too long for the response from altitude api before setting the click listner - altitude api sometimes acts up 
