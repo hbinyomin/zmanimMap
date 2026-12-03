@@ -20,6 +20,8 @@ let currentLocationGmtOffset, recentMarkerGmtOffset;
 let currentLat, currentLng, recentMarkerLat, recentMarkerLng;
 let currentLocSunCalcZmanim, rcntMrkrSunCalcZmanim;
 
+let placingMarkers = true; // toggled by the map's "Placing Markers" button
+
 let zmanimToDisplayIndicies = [];
 const blankZman = getZmanimPackage({ sunrise: 0, sunset: 0, lat: 0, lng: 0, dateObject: new Date() });
 const theInfoWindow = new google.maps.InfoWindow();
@@ -385,6 +387,9 @@ function loadMap() {
 
    // The Drawing library (DrawingManager) was removed by Google in May 2026 - place markers with a plain map click instead
    map.addListener('click', (event) => {
+      if (!placingMarkers) {
+         return;
+      }
       if (event.placeId) {
          event.stop(); // place our marker instead of opening Google's default place popup
       }
@@ -395,6 +400,31 @@ function loadMap() {
       });
       markerPlacedOnMapListener(theMarker, event.latLng);
    });
+
+   addMarkerControls();
+}
+
+function addMarkerControls() {
+   const controlsDiv = document.createElement('div');
+   controlsDiv.className = 'mapMarkerControls';
+
+   const toggleButton = document.createElement('button');
+   toggleButton.type = 'button';
+   const updateToggle = () => {
+      toggleButton.textContent = `Placing Markers: ${placingMarkers ? 'On' : 'Off'}`;
+      toggleButton.title = placingMarkers ? 'Turn off to click the map without adding markers' : 'Turn on to add a marker wherever you click the map';
+      toggleButton.setAttribute('aria-pressed', placingMarkers);
+      toggleButton.classList.toggle('off', !placingMarkers);
+      map.setOptions({ draggableCursor: placingMarkers ? 'crosshair' : null });
+   };
+   toggleButton.addEventListener('click', () => {
+      placingMarkers = !placingMarkers;
+      updateToggle();
+   });
+   updateToggle();
+
+   controlsDiv.append(toggleButton);
+   map.controls[google.maps.ControlPosition.TOP_CENTER].push(controlsDiv);
 }
 
 function addMarkerCurrentLocation() {

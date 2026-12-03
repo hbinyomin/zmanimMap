@@ -351,3 +351,21 @@
    #markerYerushDirection {
       display: none;
    }
+
+   .mapMarkerControls {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+   }
+
+   .mapMarkerControls button {
+      font-size: 14px;
+      padding: 4px 10px;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+   }
+
+   .mapMarkerControls button.off {
+      background-color: #8f8f8f;
+      color: white;
+   }
