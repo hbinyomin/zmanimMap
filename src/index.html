@@ -17,28 +17,29 @@
     <header>
         <h1>ZmanimMap</h1>
         <div id="searchDiv">
-            <span>
-                <button id="instructionsButton">How to Use This Site</button>
-            </span>
-            <span>
-                <button id="zmanSelectButton">Select Zmanim to Display</button>
-            </span>
-            <span id=dateSpan>
-                <label for="date">Date Selector:</label>
+            <div class="control" id=dateSpan>
+                <label for="dateInput">Date</label>
                 <input type="date" name="date" id="dateInput">
-            </span>
-            <span>
-                <input type="radio" id="fluid" name="dateSelectRange" value="fluid" checked>
-                <label for="fluid">Fluid-Date Marker</label>
-                <input type="radio" id="stationary" name="dateSelectRange" value="stationary">
-                <label for="stationary">Stationary-Date Marker</label>
-            </span>
-            <span>
-                <label>Focus Map To:</label>
+            </div>
+            <div class="control">
+                <span class="controlLabel" id="dateRangeLabel">New markers</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="dateRangeLabel">
+                    <input type="radio" id="fluid" name="dateSelectRange" value="fluid" checked>
+                    <label for="fluid" title="Marker zmanim follow the date selector">Fluid Date</label>
+                    <input type="radio" id="stationary" name="dateSelectRange" value="stationary">
+                    <label for="stationary" title="Marker keeps the date selected when it was placed">Stationary Date</label>
+                </div>
+            </div>
+            <div class="control">
+                <label for="locSelect">Focus map</label>
                 <select id="locSelect">
-                    <option hidden>------------------</option>
+                    <option hidden>Choose a place</option>
                 </select>
-            </span>
+            </div>
+            <div class="headerActions">
+                <button id="zmanSelectButton" class="primary">Select Zmanim to Display</button>
+                <button id="instructionsButton">How to Use This Site</button>
+            </div>
         </div>
     </header>
 
