@@ -520,7 +520,7 @@ function buildAndDisplayInfoWindow(theMarker, lat, lng, altitude, weather, theMa
    if (zmanimToDisplayIndicies.length > 0 && theMarkerSunCalcZmanim && theMarkerSunCalcZmanim.dateStrings.printable) {
       infoWindowZmanim.append(`<span class="subtitle">Zmanim for ${theMarkerSunCalcZmanim.dateStrings.printable}:</span>`);
       zmanimToDisplayIndicies.forEach((zmanIndex) => {
-         infoWindowZmanim.append(` <div class="noSpace" id="IW${zmanIndex}">${theMarkerSunCalcZmanim.zmanim[zmanIndex].name}: ${theMarkerSunCalcZmanim.zmanim[zmanIndex].fullString} `);
+         infoWindowZmanim.append(`<div class="zmanRow" id="IW${zmanIndex}"><span class="zmanName">${theMarkerSunCalcZmanim.zmanim[zmanIndex].name}</span><span class="zmanTime">${theMarkerSunCalcZmanim.zmanim[zmanIndex].fullString}</span></div>`);
       })
    }
    if (zmanimToDisplayIndicies.length > 0 && !theMarkerSunCalcZmanim) {
@@ -674,12 +674,7 @@ function refreshSidebarZmanimDispAccdToDispChoices(display, zmanimData) {
          );
          zmanimToDisplayIndicies.forEach((index) => {
             display.append(
-               // 
-               // 
-               // 
-               // 
-
-               `<br>${zmanimData.zmanim[index].name}: ${zmanimData.zmanim[index].fullString}`
+               `<div class="zmanRow"><span class="zmanName">${zmanimData.zmanim[index].name}</span><span class="zmanTime">${zmanimData.zmanim[index].fullString}</span></div>`
             );
          });
       }

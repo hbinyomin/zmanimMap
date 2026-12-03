@@ -338,6 +338,29 @@ canvas {
    margin-top: 0 !important;
 }
 
+/* zmanim list rows (sidebar + info window) */
+.zmanRow {
+   display: flex;
+   justify-content: space-between;
+   gap: 12px;
+   padding: 5px 0;
+   border-bottom: 1px solid var(--border);
+}
+
+.zmanRow:last-child {
+   border-bottom: none;
+}
+
+.zmanName {
+   color: var(--muted);
+}
+
+.zmanTime {
+   font-variant-numeric: tabular-nums;
+   font-weight: 600;
+   white-space: nowrap;
+}
+
 /* ===================== Map overlay controls ===================== */
 .mapMarkerControls {
    display: flex;
@@ -382,6 +405,15 @@ canvas {
 
 #infoWindowWrapper .subtitle {
    color: #5b6573;
+}
+
+#infoWindowWrapper .zmanRow {
+   margin-top: 0;
+   border-bottom-color: #e3e6ea;
+}
+
+#infoWindowWrapper .zmanName {
+   color: #4a5361;
 }
 
 #markerYerushDirection {
