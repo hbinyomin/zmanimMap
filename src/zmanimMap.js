@@ -366,7 +366,8 @@ function loadMap() {
    map = new google.maps.Map(document.getElementById('mapDiv'), {
       center: locationToLoad.position,
       zoom: locationToLoad.zoom,
-      mapTypeId: locationToLoad === currentLocation ? google.maps.MapTypeId.SATELLITE : undefined
+      mapTypeId: locationToLoad === currentLocation ? google.maps.MapTypeId.SATELLITE : undefined,
+      mapId: 'DEMO_MAP_ID' // required for AdvancedMarkerElement - replace with your own Map ID from the Google Cloud console
    });
 
    locationSelector.on("change", function () {
@@ -398,12 +399,11 @@ function loadMap() {
 
 function addMarkerCurrentLocation() {
    if (currentLocation) {
-      const currentLocMarker = new google.maps.Marker({
+      new google.maps.marker.AdvancedMarkerElement({
          position: { lat: currentLocation.position.lat, lng: currentLocation.position.lng },
          map: map,
          title: "Current Location"
       });
-      currentLocMarker.setMap(map);
    }
 }
 
