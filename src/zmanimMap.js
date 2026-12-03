@@ -510,7 +510,7 @@ function buildAndDisplayInfoWindow(theMarker, lat, lng, altitude, weather, theMa
    infoWindowWrapper.append(infoWindowZmanim, infoWindowYerushDirection, infoWindowLatLng, infoWindowAltitude, infoWindowWeather);
    theInfoWindow.setContent(infoWindowWrapper[0]);
    infoWindowWrapper.show();
-   theInfoWindow.open(map, theMarker);
+   theInfoWindow.open({ map: map, anchor: theMarker });
 }
 
 function metersToFeet(meters) {
